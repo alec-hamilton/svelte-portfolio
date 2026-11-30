@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The portfolio as a Cloudflare Worker that only serves static files: no Worker code runs.
+  // `npm run build` prerenders the site into build/, and `wrangler deploy` uploads it. Cloudflare
+  // Workers Builds runs both on every push to main (README.md, Deploying).
+  "name": "svelte-portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./build",
+    // An unknown path gets build/404.html, SvelteKit's error page, with a 404 status.
+    "not_found_handling": "404-page",
+  },
+  // Both addresses serve the site. The page's canonical link names the bare domain, so search
+  // engines treat it as the real one. Attaching these needs alechamilton.net's DNS on Cloudflare,
+  // with no other records for either name, which Wrangler won't replace.
+  "routes": [
+    { "pattern": "alechamilton.net", "custom_domain": true },
+    { "pattern": "www.alechamilton.net", "custom_domain": true },
+  ],
+}

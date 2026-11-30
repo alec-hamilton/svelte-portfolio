@@ -1,8 +1,3 @@
-
-<svelte:head>
-  <title>Alec Hamilton - Full Stack Developer</title>
-</svelte:head>
-
 <script>
   import { onMount } from "svelte";
 
@@ -57,16 +52,29 @@
 
     handleScroll();
     window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
   });
 </script>
+
+<svelte:head>
+  <title>Alec Hamilton - Full Stack Developer</title>
+  <link rel="canonical" href="https://alechamilton.net/" />
+  <meta
+    name="description"
+    content="Alec Hamilton, software engineer. Projects: {projects
+      .map((project) => project.name)
+      .join(', ')}."
+  />
+</svelte:head>
 
 <main class="sm:grid grid-cols-5">
   <div class="col-span-3">
     <About />
     <Skills />
     <h2 class="p-4 sm:p-10 sticky top-0 bg-bg border-b-4 border-zinc-800">Projects</h2>
-    {#each projects as { name, id, description, stack, githubUrl, liveUrl }}
-      <Project {name} {id} {description} {stack} {githubUrl} {liveUrl} />
+    {#each projects as project (project.id)}
+      <Project {...project} />
     {/each}
   </div>
   <Nav />
