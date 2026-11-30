@@ -1,24 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #e7e2d3;
+  --font-display: terminal;
+  --font-body: aspekta;
+}
+
+@font-face {
+  font-family: "terminal";
+  src: url("/fonts/terminal-grotesque_open.otf");
+}
+
+@font-face {
+  font-family: "aspekta";
+  src: url("/fonts/Aspekta-500.otf");
+}
 
 @layer base {
   html {
     scroll-padding: 8.25rem;
   }
 
-  @font-face {
-    font-family: "terminal";
-    src: url("/fonts/terminal-grotesque_open.otf");
-  }
-
-  @font-face {
-    font-family: "aspekta";
-    src: url("/fonts/Aspekta-500.otf");
-  }
-
   body {
-    @apply text-zinc-800;
+    @apply bg-bg font-body text-zinc-800;
   }
 
   h1 {
