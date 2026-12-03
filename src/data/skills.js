@@ -2,19 +2,25 @@ export const skills = [
   {
     heading: "Frontend",
     id: "frontend",
-    listLeft: ["React", "NextJS", "SvelteKit"],
-    listRight: ["TypeScript", "Nuxt", "Vue"],
+    listLeft: ["TypeScript", "JavaScript", "React", "React Native"],
+    listRight: ["Next.js", "Nuxt", "Vue"],
   },
   {
     heading: "Backend",
     id: "backend",
-    listLeft: ["NodeJS", "Express"],
-    listRight: ["MySQL"],
+    listLeft: ["Node.js", "PostgreSQL"],
+    listRight: ["Firebase", "Supabase"],
   },
   {
-    heading: "Tools",
-    id: "tools",
-    listLeft: ["Git", "VSCode", "Vitest"],
-    listRight: ["Jira", "Figma", "GitHub Actions"],
+    heading: "Cloud and infrastructure",
+    id: "cloud",
+    listLeft: ["GCP", "AWS", "Docker"],
+    listRight: ["Terraform", "CircleCI"],
+  },
+  {
+    heading: "Testing and observability",
+    id: "testing",
+    listLeft: ["Vitest/Jest", "Testing Library", "Playwright"],
+    listRight: ["Sentry", "Segment"],
   },
 ];

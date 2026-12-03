@@ -58,11 +58,11 @@
 </script>
 
 <svelte:head>
-  <title>Alec Hamilton - Full Stack Developer</title>
+  <title>Alec Hamilton - Senior Software Engineer</title>
   <link rel="canonical" href="https://alechamilton.net/" />
   <meta
     name="description"
-    content="Alec Hamilton, software engineer. Projects: {projects
+    content="Alec Hamilton, senior software engineer. Projects: {projects
       .map((project) => project.name)
       .join(', ')}."
   />
