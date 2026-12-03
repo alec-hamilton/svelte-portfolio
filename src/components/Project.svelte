@@ -14,7 +14,11 @@
   <h3 class="p-4 sm:p-10 border-b-2 border-zinc-800">{name}</h3>
   <div class="p-4 sm:p-10 border-b-2 border-zinc-800">
     <h4 class="pb-2 sm:pb-8">Description</h4>
-    <p>{description}</p>
+    <div class="flex flex-col gap-4">
+      {#each description as paragraph (paragraph)}
+        <p>{paragraph}</p>
+      {/each}
+    </div>
   </div>
   <div class="p-4 sm:p-10 border-b-2 border-zinc-800">
     <h4 class="pb-2 sm:pb-8">Stack</h4>
