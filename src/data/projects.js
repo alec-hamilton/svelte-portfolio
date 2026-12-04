@@ -4,6 +4,19 @@ export const projects = [
     id: "flicks",
     description: [
       "I am a huge movie nerd, and I love that 20th Century Flicks still exists. It's been renting them out in Bristol since 1982, which makes it one of the longest-running video shops in the world. It has nearly 18,000 titles on its shelves, roughly double what Netflix has as well as real humans behind the counter to recommend what to watch next.",
+      [
+        "If you're interested in learning more about the shop, you can read ",
+        {
+          label: "this Guardian article",
+          href: "https://www.theguardian.com/film/2024/apr/15/uk-video-rental-shops",
+        },
+        ". There's also ",
+        {
+          label: "The Big Picture",
+          href: "https://www.youtube.com/watch?v=-Xa6hmSQByA",
+        },
+        ", a great documentary about Bristol's cinema and movie scene.",
+      ],
       "I'm its volunteer engineer. I took it on to practise my coding and product skills in a real life environment, working directly with the people who'd use what I built. Dave, who runs the shop gives me free rein to try new stacks, tools and ways of working with AI. The only constraint is that it has to stay cheap to run.",
       "I replaced the shop's 20 year old ColdFusion and SQL Server system: a Windows 95-styled admin for Staff behind the counter, a public catalogue website, and a migration that moved every Member, Balance and Rental back to 1997 across in one go. It's been running the shop since November 2026.",
       "Feedback from Dave:",

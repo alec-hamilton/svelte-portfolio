@@ -14,11 +14,30 @@
   <h3 class="p-4 sm:p-10 border-b-2 border-zinc-800">{name}</h3>
   <div class="p-4 sm:p-10 border-b-2 border-zinc-800">
     <h4 class="pb-2 sm:pb-8">Description</h4>
+    <!-- A paragraph is plain text, or a list of pieces of text and { label, href } links. -->
+    <!-- Its links are external URLs, which resolve() is not for. -->
+    <!-- eslint-disable svelte/no-navigation-without-resolve -->
     <div class="flex flex-col gap-4">
       {#each description as paragraph (paragraph)}
-        <p>{paragraph}</p>
+        <p>
+          {#each [paragraph].flat() as part, i (i)}
+            {#if typeof part === "string"}
+              {part}
+            {:else}
+              <a
+                href={part.href}
+                target="_blank"
+                rel="noreferrer"
+                class="underline sm:hover:text-zinc-700"
+              >
+                {part.label}
+              </a>
+            {/if}
+          {/each}
+        </p>
       {/each}
     </div>
+    <!-- eslint-enable svelte/no-navigation-without-resolve -->
   </div>
   <div class="p-4 sm:p-10 border-b-2 border-zinc-800">
     <h4 class="pb-2 sm:pb-8">Stack</h4>
